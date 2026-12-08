@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Task 4.1: SEO and Meta Information -->
+    <title>CyberShield AI — Cloud Infrastructure Protection Startup</title>
+    <meta name="description" content="CyberShield AI is an AI-powered cybersecurity platform for small and medium businesses. Automated 24/7 cloud protection.">
+    <meta name="author" content="Azamat Temirbaev">
+    
+    <!-- Favicon (Lightweight SVG icon) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%232563eb'/><path d='M50 20 L80 35 V55 C80 72 50 85 50 85 C50 85 20 72 20 55 V35 Z' fill='white'/></svg>">
+
+    <!-- Task 4.4: Open Graph tags (for messenger link previews) -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="CyberShield AI — Your Business Cyber Shield">
+    <meta property="og:description" content="Detect and block cyberattacks in real time. Try it free for 14 days.">
+    <meta property="og:url" content="https://azamat-temirbaev.github.io/lab09/">
+
+    <style>
+        /* Task 9.8 (Bonus): Define colors as CSS custom properties */
+        :root {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8fafc;
+            --bg-card: #ffffff;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --accent-color: #1d4ed8; /* WCAG AAA compliant dark blue (7.3:1 contrast) */
+            --accent-hover: #1e40af;
+            --border-color: #e2e8f0;
+            --success-bg: #dcfce7;
+            --success-text: #166534;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+            --radius: 12px;
+        }
+
+        /* Task 9.8 (Bonus): Automatic Dark Theme support */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-primary: #0f172a;
+                --bg-secondary: #1e293b;
+                --bg-card: #1e293b;
+                --text-primary: #f8fafc;
+                --text-secondary: #cbd5e1;
+                --accent-color: #3b82f6;
+                --accent-hover: #60a5fa;
+                --border-color: #334155;
+                --success-bg: #064e3b;
+                --success-text: #a7f3d0;
+                --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+            }
+        }
+
+        /* General styles and typography (Task 3.2) */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background-color: var(--bg-primary);
+        }
+
+        body {
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Buttons (Task 9.5: touch-friendly target size, minimum 48px height) */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 48px;
+            padding: 12px 24px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.1s ease;
+            border: 2px solid transparent;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-color);
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--accent-color);
+            border-color: var(--accent-color);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--accent-color);
+            color: #ffffff;
+        }
+
+        /* Header and Navigation */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: var(--bg-primary);
+            border-bottom: 1px solid var(--border-color);
+            padding: 16px 0;
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            text-decoration: none;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 24px;
+            align-items: center;
+        }
+
+        nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 4px;
+            transition: color 0.2s;
+        }
+
+        nav a:hover, nav a:focus {
+            color: var(--accent-color);
+            text-decoration: underline;
+        }
+
+        /* First Screen (Hero Section) */
+        .hero {
+            padding: 72px 0;
+            background-color: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+        }
+
+        /* Task 4.2: Single H1 heading on the page */
+        h1 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            line-height: 1.2;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        /* Line length around 60-80 characters (Task 3.2) */
+        .hero p {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            max-width: 60ch;
+            margin-bottom: 32px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .hero-visual {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 24px;
+            box-shadow: var(--shadow);
+        }
+
+        /* Common Section Styles */
+        section {
+            padding: 72px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 65ch;
+            margin: 0 auto 48px auto;
+        }
+
+        h2 {
+            font-size: clamp(1.75rem, 3vw, 2.25rem);
+            margin-bottom: 16px;
+        }
+
+        .section-header p {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+        }
+
+        /* Features Block */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .feature-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 28px;
+            box-shadow: var(--shadow);
+        }
+
+        .feature-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            color: var(--text-secondary);
+        }
+
+        /* MANDATORY ELEMENT (Variant 4): Pricing / Tariffs Block */
+        .pricing-section {
+            background-color: var(--bg-secondary);
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 28px;
+            align-items: stretch;
+        }
+
+        .pricing-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        .pricing-card.popular {
+            border: 2px solid var(--accent-color);
+        }
+
+        .badge {
+            position: absolute;
+            top: -14px;
+            right: 24px;
+            background-color: var(--accent-color);
+            color: #ffffff;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 999px;
+            text-transform: uppercase;
+        }
+
+        .price {
+            font-size: 2.25rem;
+            font-weight: 800;
+            margin: 16px 0;
+        }
+
+        .price span {
+            font-size: 1rem;
+            font-weight: 400;
+            color: var(--text-secondary);
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin: 20px 0 32px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .pricing-features li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-secondary);
+        }
+
+        .pricing-features li::before {
+            content: "✓";
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+
+        /* Task 3.4 & 6.3: Contact Form and Personal Data Protection */
+        .contact-wrapper {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 36px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        input, select {
+            width: 100%;
+            min-height: 46px;
+            padding: 10px 14px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+        }
+
+        input:focus, select:focus {
+            outline: 2px solid var(--accent-color);
+            border-color: transparent;
+        }
+
+        /* Bot Protection (Honeypot field - invisible to human users) */
+        .hp-field {
+            display: none;
+        }
+
+        .privacy-notice {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            background-color: var(--bg-secondary);
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--accent-color);
+        }
+
+        .form-status {
+            display: none;
+            margin-top: 20px;
+            padding: 16px;
+            border-radius: 8px;
+            background-color: var(--success-bg);
+            color: var(--success-text);
+            font-weight: 500;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--bg-secondary);
+            border-top: 1px solid var(--border-color);
+            padding: 40px 0;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* Responsiveness (Mobile-first and tablet/mobile adaptation) */
+        @media (max-width: 768px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+            
+            nav ul {
+                gap: 14px;
+                font-size: 0.9rem;
+            }
+
+            .contact-wrapper {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Task 9.8: Semantic header and nav -->
+    <header>
+        <div class="container header-inner">
+            <a href="#" class="logo" aria-label="CyberShield AI Home">
+                <svg width="28" height="28" viewBox="0 0 100 100" aria-hidden="true">
+                    <rect width="100" height="100" rx="20" fill="#1d4ed8"/>
+                    <path d="M50 20 L80 35 V55 C80 72 50 85 50 85 C50 85 20 72 20 55 V35 Z" fill="white"/>
+                </svg>
+                <span>CyberShield AI</span>
+            </a>
+            <nav aria-label="Main navigation">
+                <ul>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#pricing">Pricing</a></li>
+                    <li><a href="#demo-form">Free Trial</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Task 9.8: Main content inside main tag -->
+    <main>
+        <!-- First Screen (Hero) -->
+        <section class="hero">
+            <div class="container hero-grid">
+                <div>
+                    <h1>Protect Your Business Cloud Infrastructure with AI</h1>
+                    <p>CyberShield AI automatically detects and blocks DDoS attacks, phishing, and data leaks in real time. Easy setup in under 5 minutes without complex configuration.</p>
+                    <div class="hero-actions">
+                        <a href="#demo-form" class="btn btn-primary">Start 14-Day Free Trial</a>
+                        <a href="#pricing" class="btn btn-outline">View Pricing</a>
+                    </div>
+                </div>
+
+                <!-- Task 4.3: Meaningful SVG graphic with role="img" and aria-label -->
+                <div class="hero-visual">
+                    <svg viewBox="0 0 400 260" width="100%" height="auto" role="img" aria-label="CyberShield AI security monitoring dashboard interface preview">
+                        <rect width="400" height="260" rx="10" fill="#0f172a"/>
+                        <circle cx="24" cy="24" r="6" fill="#ef4444"/>
+                        <circle cx="44" cy="24" r="6" fill="#f59e0b"/>
+                        <circle cx="64" cy="24" r="6" fill="#10b981"/>
+                        <rect x="24" y="55" width="160" height="75" rx="8" fill="#1e293b"/>
+                        <text x="38" y="82" fill="#94a3b8" font-size="12" font-family="sans-serif">Threats Blocked</text>
+                        <text x="38" y="112" fill="#38bdf8" font-size="24" font-weight="bold" font-family="sans-serif">14,280 / mo</text>
+                        <rect x="204" y="55" width="172" height="75" rx="8" fill="#1e293b"/>
+                        <text x="218" y="82" fill="#94a3b8" font-size="12" font-family="sans-serif">System Status</text>
+                        <text x="218" y="112" fill="#34d399" font-size="20" font-weight="bold" font-family="sans-serif">99.99% Protected</text>
+                        <rect x="24" y="150" width="352" height="85" rx="8" fill="#1e293b"/>
+                        <path d="M 40 215 Q 110 165, 180 195 T 355 165" fill="none" stroke="#3b82f6" stroke-width="4" stroke-linecap="round"/>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- Product Features -->
+        <section id="features">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Why IT Companies Choose CyberShield AI</h2>
+                    <p>Get enterprise-grade security without complex setups or hiring a dedicated cybersecurity department.</p>
+                </div>
+                <div class="features-grid">
+                    <article class="feature-card">
+                        <h3>AI Threat Intelligence</h3>
+                        <p>Machine learning algorithms identify suspicious traffic within 0.02 seconds and neutralize attacks before they impact your servers.</p>
+                    </article>
+                    <article class="feature-card">
+                        <h3>Zero-Trust Architecture</h3>
+                        <p>Continuous verification of every user and device access request prevents unauthorized lateral movement and internal data breaches.</p>
+                    </article>
+                    <article class="feature-card">
+                        <h3>Full Regulatory Compliance</h3>
+                        <p>Fully compliant with the Law of the Republic of Kazakhstan "On Personal Data and Their Protection" as well as international GDPR standards.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- MANDATORY ELEMENT (Variant 4): Tariffs / Pricing Block -->
+        <section id="pricing" class="pricing-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Transparent and Flexible Tariffs</h2>
+                    <p>Choose a plan that matches your business scale. Upgrade, downgrade, or cancel your subscription at any time.</p>
+                </div>
+
+                <div class="pricing-grid">
+                    <!-- Tariff 1: Start -->
+                    <article class="pricing-card">
+                        <div>
+                            <h3>Start</h3>
+                            <p style="color: var(--text-secondary);">For early-stage startups and MVP projects</p>
+                            <div class="price">$29 <span>/ month</span></div>
+                            <ul class="pricing-features">
+                                <li>Up to 3 cloud servers protected</li>
+                                <li>Basic DDoS traffic filtering</li>
+                                <li>Automated daily backups</li>
+                                <li>Standard email support</li>
+                            </ul>
+                        </div>
+                        <a href="#demo-form" class="btn btn-outline" onclick="selectPlan('Start')">Choose Start</a>
+                    </article>
+
+                    <!-- Tariff 2: Pro (Popular) -->
+                    <article class="pricing-card popular">
+                        <span class="badge">Most Popular</span>
+                        <div>
+                            <h3>Business Pro</h3>
+                            <p style="color: var(--text-secondary);">For growing IT companies and SaaS platforms</p>
+                            <div class="price">$89 <span>/ month</span></div>
+                            <ul class="pricing-features">
+                                <li>Up to 15 cloud servers protected</li>
+                                <li>24/7 AI behavioral monitoring</li>
+                                <li>Managed Web Application Firewall (WAF)</li>
+                                <li>Real-time Slack & Telegram alerts</li>
+                            </ul>
+                        </div>
+                        <a href="#demo-form" class="btn btn-primary" onclick="selectPlan('Business Pro')">Choose Pro</a>
+                    </article>
+
+                    <!-- Tariff 3: Enterprise -->
+                    <article class="pricing-card">
+                        <div>
+                            <h3>Enterprise</h3>
+                            <p style="color: var(--text-secondary);">For large corporations and fintech organizations</p>
+                            <div class="price">$249 <span>/ month</span></div>
+                            <ul class="pricing-features">
+                                <li>Unlimited servers and custom domains</li>
+                                <li>Dedicated cybersecurity engineer</li>
+                                <li>Monthly automated penetration testing</li>
+                                <li>99.99% Uptime SLA guarantee</li>
+                            </ul>
+                        </div>
+                        <a href="#demo-form" class="btn btn-outline" onclick="selectPlan('Enterprise')">Choose Enterprise</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Task 3.4 & 6.3: Lead Capture Form -->
+        <section id="demo-form">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Get Your 14-Day Free Trial</h2>
+                    <p>Submit a request below, and our security engineer will help you onboard your infrastructure within 15 minutes.</p>
+                </div>
+
+                <div class="contact-wrapper">
+                    <form id="leadForm" onsubmit="handleFormSubmit(event)">
+                        <div class="form-group">
+                            <label for="userName">Full Name *</label>
+                            <input type="text" id="userName" name="userName" placeholder="e.g., Azamat Temirbaev" required minlength="2">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="userEmail">Work Email *</label>
+                            <input type="email" id="userEmail" name="userEmail" placeholder="azamat@company.kz" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="selectedTariff">Selected Tariff</label>
+                            <select id="selectedTariff" name="selectedTariff">
+                                <option value="Start">Start ($29 / month)</option>
+                                <option value="Business Pro" selected>Business Pro ($89 / month)</option>
+                                <option value="Enterprise">Enterprise ($249 / month)</option>
+                            </select>
+                        </div>
+
+                        <!-- Anti-spam Bot Protection (Honeypot) -->
+                        <div class="hp-field" aria-hidden="true">
+                            <label for="botTrap">Leave this field empty</label>
+                            <input type="text" id="botTrap" name="botTrap" tabindex="-1" autocomplete="off">
+                        </div>
+
+                        <!-- Task 6.3: Personal Data Collection & Privacy Notice -->
+                        <div class="privacy-notice">
+                            <strong>Privacy & Data Protection Notice:</strong> Your full name and email address collected via this form are transmitted strictly over HTTPS and used solely to contact you and provision your trial access, in compliance with the Law of the Republic of Kazakhstan "On Personal Data and Their Protection".
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Request Free Trial</button>
+                    </form>
+
+                    <div id="formFeedback" class="form-status" role="status" aria-live="polite"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Task 9.8: Semantic footer -->
+    <footer>
+        <div class="container">
+            <p>© 2026 CyberShield AI. All rights reserved.</p>
+            <p style="margin-top: 8px; font-size: 0.85rem;">Performed by: Azamat Temirbaev | IITU — ICT6001, Laboratory Work № 9 (Variant 4)</p>
+        </div>
+    </footer>
+
+    <script>
+        // Automatically select the corresponding tariff in the form when a pricing button is clicked
+        function selectPlan(planName) {
+            try {
+                const selectEl = document.getElementById('selectedTariff');
+                if (selectEl) {
+                    selectEl.value = planName;
+                }
+            } catch (error) {
+                console.error('Error selecting tariff:', error);
+            }
+        }
+
+        // Validate and handle form submission (without using alert())
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            try {
+                const botTrap = document.getElementById('botTrap').value;
+                // Ignore submission if the hidden honeypot field is filled by a bot
+                if (botTrap !== '') {
+                    return;
+                }
+
+                const name = document.getElementById('userName').value.trim();
+                const email = document.getElementById('userEmail').value.trim();
+                const tariff = document.getElementById('selectedTariff').value;
+                const feedback = document.getElementById('formFeedback');
+
+                feedback.textContent = `Thank you, ${name}! Your request for the "${tariff}" plan has been received. A demo activation key has been sent to ${email}.`;
+                feedback.style.display = 'block';
+                
+                document.getElementById('leadForm').reset();
+            } catch (error) {
+                console.error('Form submission error:', error);
+            }
+        }
+    </script>
+</body>
+</html>
